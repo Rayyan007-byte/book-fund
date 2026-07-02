@@ -13,7 +13,6 @@ const userSignIn = TryCatch(async (req, res, next) => {
     }
         
      const user = await findUserByEmail(email);
-     console.log("existing",user);
      
     if (!user || user.length == 0) {
         return next(new ErrorHandler("Invalid Credentials", 401));
@@ -25,7 +24,7 @@ const userSignIn = TryCatch(async (req, res, next) => {
         return next (new ErrorHandler ("Invalid Credentials", 404))
     }
    const { password: _, ...safeUser } = user;
-   console.log("userrr", user);
+   
    
     sendToken(res, safeUser, 200, `Welcome Back ${user.full_name.toUpperCase()}`)
    

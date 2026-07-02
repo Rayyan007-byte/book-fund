@@ -22,6 +22,7 @@ import ResetPassword from './pages/Resetpassword'
 import ForgotPassword from './pages/ForgotPassword'
 import NotFound from './pages/NotFound'
 import ProtectedRoute from './components/auth/ProtectedRoute'
+import Loader from './components/layout/Loader'
 
 
 function App() {
@@ -31,51 +32,65 @@ function App() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-  // console.log(" GET ME RUN");
-
-  axios.get(`${server}/api/v1/user/get-me`, {
-    withCredentials: true
-  })
-  .then(({ data }) => {
-    console.log("GET ME SUCCESS:", data);
-
-    if (data?.user) {
-      dispatch(userExist(data.user));
-    }
-  })
-  .catch((err) => {
-    console.log("GET ME FAIL:", err.message);
-    dispatch(userNotExist())
-  });
-
+  axios
+    .get(`${server}/api/v1/user/get-me`, {
+      withCredentials: true,
+    })
+    .then(({ data }) => {
+      if (data?.user) {
+        dispatch(userExist(data.user));
+      } else {
+        dispatch(userNotExist());
+      }
+    })
+    .catch(() => {
+      dispatch(userNotExist());
+    });
 }, [dispatch]);
-  return (
-    <BrowserRouter>
+
+  return loader ? (
+  <Loader />
+) : (
+  <BrowserRouter>
     <MainLayout>
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Homepage />} />
           <Route path="/about" element={<About />} />
-          <Route path="/log-in" element={<LoginPage />} />
-          
+<Route path="/log-in" element={<LoginPage />} />
+         {/*  <Route
+            path="/log-in"
+            element={
+              <ProtectedRoute user={!user} redirect='/' >
+                <LoginPage />
+              </ProtectedRoute>
+            }
+          /> */}
+
           <Route path="/forgot-pass" element={<ForgotPassword />} />
-          <Route path="/reset-password/:token" element={<ResetPassword />} />          
+          <Route path="/reset-password/:token" element={<ResetPassword />} />
           <Route path="/create-bookfund" element={<ClassCreateBookFund />} />
-          <Route path="/dashboard/:don_id?" element={<Dashboard />} />          
-          {/* <Route path="/edit-campaign" element={<EditCampaign />} />
-           */}
-           <Route path="/edit-campaign/:campaignid?" element={<EditCampaign />} />
-          <Route path="/create-new-campaign" element={<EditCampaign />} />
-          <Route path="/edit-profile" element={<EditProfile />} />
-          <Route path="/e-gift-card" element={<EGiftCard />} />
           <Route path="/campaign/view-campaign" element={<ViewCampaign />} />
           <Route path="/thank-you" element={<ThankForDonating />} />
           <Route path="*" element={<NotFound />} />
+
+          <Route element={<ProtectedRoute user={user} />}>
+
+            <Route path="/dashboard/:don_id?" element={<Dashboard />} />
+            <Route path="/edit-campaign/:campaignid?" element={<EditCampaign />} />
+            <Route path="/create-new-campaign" element={<EditCampaign />} />
+            <Route path="/edit-profile" element={<EditProfile />} />
+            <Route path="/e-gift-card" element={<EGiftCard />} />
+            
+            
+
+          </Route>
+
         </Route>
       </Routes>
-      </MainLayout>
-    </BrowserRouter>
-  )
+    </MainLayout>
+  </BrowserRouter>
+)
 }
 
 export default App

@@ -114,17 +114,17 @@ const currentDescription = isWholeSchool
 
             <div className='bg-white rounded-[20px] pt-9 pl-[38px] pr-[42px] pb-[54px] shadow-[0_4px_4px_0_rgba(0,0,0,0.25)]'>
                 <div className='flex items-start justify-between mb-[9px]'>
-                    <p className='text-xl font-poppins font-medium text-black'>Status</p>
+                    {/* <p className='text-xl font-poppins font-medium text-black'>Status</p> */}
                     <div className='flex flex-col gap-[7px] items-end justify-end'>
-                        <MySwitch setChecked={setChecked} checked={checked} />
-                        <span className={`text-xs font-medium ${checked ? 'text-red-500' : 'text-gray-300'}`}>
+                        {/* <MySwitch setChecked={setChecked} checked={checked} /> */}
+                        {/* <span className={`text-xs font-medium ${checked ? 'text-red-500' : 'text-gray-300'}`}>
                             {checked ? "Activate" : "Non-Activate"}
-                        </span>
+                        </span> */}
                     </div>
                 </div>
                 <div className='flex items-center justify-between mb-[22px]'>
                     <p className='text-xl font-poppins font-medium text-black'>Current Balance</p>
-                    <p className='text-xl font-poppins font-extrabold text-bright-green'>$000.00</p>
+                    <p className='text-xl font-poppins font-extrabold text-bright-green'>${totalRaised.toFixed(2)}</p>
                 </div>
 
                 {/* <p onClick={() => setOpenDialog(true)} className='text-[15px] font-poppins text-electric-blue underline hover:cursor-pointer mb-[17px]'>Click to view transaction history</p> */}
